@@ -161,4 +161,4 @@ The project data are also available on GitLab (Paderborn University, see above).
 
 ## Autor · Author
 
-Maximilian Kruse ([ORCID 0000-0002-6615-6791](https://orcid.org/0000-0002-6615-6791)), Universität Paderborn
+Maximilian Kruse ([ORCID 0000-0002-6615-6791](https://orcid.org/0000-0002-6615-6791))
