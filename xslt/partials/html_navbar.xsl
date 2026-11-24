@@ -51,6 +51,9 @@
                                     <li>
                                         <a class="dropdown-item" href="imprint.html" data-i18n="navbar__imprint">Impressum</a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" href="privacy.html" data-i18n="navbar__privacy">Datenschutz</a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>

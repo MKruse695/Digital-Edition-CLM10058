@@ -104,5 +104,6 @@
     "facts__places": "Places in the index",
     "facts__persons": "Persons in the index",
     "footer__links": "Edition",
-    "common__on_this_page": "On this page"
+    "common__on_this_page": "On this page",
+    "navbar__privacy": "Privacy"
 }

@@ -21,6 +21,7 @@
                         <ul>
                             <li><a href="about.html" data-i18n="navbar__about">Über die Edition</a></li>
                             <li><a href="imprint.html" data-i18n="navbar__imprint">Impressum</a></li>
+                            <li><a href="privacy.html" data-i18n="navbar__privacy">Datenschutz</a></li>
                             <li><a href="{$github_url}"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
                         </ul>
                     </div>

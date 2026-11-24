@@ -104,5 +104,6 @@
     "facts__places": "Orte im Register",
     "facts__persons": "Personen im Register",
     "footer__links": "Edition",
-    "common__on_this_page": "Auf dieser Seite"
+    "common__on_this_page": "Auf dieser Seite",
+    "navbar__privacy": "Datenschutz"
 }
