@@ -141,3 +141,5 @@ desktop.ini
 
 # MacOS
 .DS_Store
+# Entwürfe (Impressum, Datenschutz) – nur lokal, nicht veröffentlichen
+drafts/
