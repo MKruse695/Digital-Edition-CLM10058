@@ -12,9 +12,8 @@
             <meta name="citation_title" content="{$zoteroTitle}"/>
         </xsl:if>
         <meta name="citation_author" content="Kruse, Maximilian"/>
-        <meta name="citation_publisher" content="Universität Paderborn"/>
         <meta name="citation_book_title" content="{$project_title}"/>
         <meta name="citation_public_url" content="{$fullUrl}"/>
-        <meta name="citation_date" content="2023"/>
+        <meta name="citation_date" content="2026"/>
     </xsl:template>
 </xsl:stylesheet>

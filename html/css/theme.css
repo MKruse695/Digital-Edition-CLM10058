@@ -256,9 +256,14 @@ main > .container { padding-top: .5rem; }
     border-radius: .25rem;
     text-align: left;
 }
+.cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .cite-box h2 { font-family: var(--ed-sans); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ed-muted); margin-bottom: .45rem; }
 .cite-box blockquote { margin: 0; font-size: .95rem; }
 .cite-box a { word-break: break-all; }
+.cite-accessed:not(.ready) { display: none; }
+.cite-copy { font-family: var(--ed-sans); font-size: .8rem; color: var(--ed-muted); text-decoration: none; padding: 0; }
+.cite-copy:hover, .cite-copy.copied { color: var(--ed-bordeaux); }
+.cite-copy .bi { margin-right: .3rem; }
 
 /* --- Startseite ---------------------------------------------------------- */
 .hero { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--ed-rule); }
