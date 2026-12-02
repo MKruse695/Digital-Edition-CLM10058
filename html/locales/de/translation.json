@@ -105,5 +105,16 @@
     "facts__persons": "Personen im Register",
     "footer__links": "Edition",
     "common__on_this_page": "Auf dieser Seite",
-    "navbar__privacy": "Datenschutz"
+    "navbar__privacy": "Datenschutz",
+    "rb__cite": "Zitieren",
+    "rb__side": "Personen und Orte",
+    "panel__text": "Transkription",
+    "side__title": "Auf diesem Blatt",
+    "side__none": "Auf diesem Blatt sind keine Personen oder Orte ausgezeichnet.",
+    "side__register": "Register",
+    "side__map": "Karte",
+    "side__show": "Alle Stellen im Text markieren",
+    "map__themes": "Themen",
+    "map__all": "Alle",
+    "toc__intro": "Alle Blätter der Edition mit Vorschaubild. Ein Klick öffnet Transkription und Faksimile."
 }

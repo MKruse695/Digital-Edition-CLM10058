@@ -42,6 +42,16 @@
     btnLines.setAttribute('aria-pressed', on);
     store('lines', on ? '1' : '0');
   }
+  var btnSide = document.getElementById('toggleSide');
+  function setSide(on) {
+    if (!btnSide) return;
+    row.classList.toggle('with-side', on);
+    btnSide.classList.toggle('active', on);
+    btnSide.setAttribute('aria-pressed', on);
+    store('side', on ? '1' : '0');
+  }
+  if (btnSide) btnSide.addEventListener('click', function () { setSide(!btnSide.classList.contains('active')); });
+  setSide(load('side', '1') === '1');
   btnFacs.addEventListener('click', function () { setFacs(!btnFacs.classList.contains('active')); });
   btnLines.addEventListener('click', function () { setLines(!btnLines.classList.contains('active')); });
   setFacs(load('facs', '1') === '1');
@@ -81,8 +91,23 @@
     el.addEventListener('mouseleave', function () { highlight(el.dataset.ref, false); });
   });
   function highlight(ref, on) {
-    document.querySelectorAll('.entity[data-ref="' + ref + '"]').forEach(function (n) { n.classList.toggle('hl', on); });
+    document.querySelectorAll('.entity[data-ref="' + ref + '"], .side-ent[data-ref="' + ref + '"]').forEach(function (n) { n.classList.toggle('hl', on); });
   }
+
+  // ---------- Seitenleiste „Auf diesem Blatt“ ----------
+  // Klick: alle Vorkommen im Text markieren und das erste in Sicht bringen
+  document.querySelectorAll('.side-ent').forEach(function (b) {
+    var ref = b.dataset.ref;
+    b.addEventListener('mouseenter', function () { highlight(ref, true); });
+    b.addEventListener('mouseleave', function () { highlight(ref, false); });
+    b.addEventListener('click', function () {
+      var hits = document.querySelectorAll('.entity[data-ref="' + ref + '"]');
+      if (!hits.length) return;
+      hits[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      hits.forEach(function (n) { n.classList.add('flash'); });
+      setTimeout(function () { hits.forEach(function (n) { n.classList.remove('flash'); }); }, 2500);
+    });
+  });
   document.addEventListener('click', function (ev) {
     if (open && !ev.target.closest('.popover')) closePopover();
   });

@@ -32,7 +32,16 @@
       z.className = 'map-zone ' + li.dataset.kind + (li.dataset.linked === '1' ? ' linked' : '');
       z.title = li.querySelector('.label-btn').textContent.trim();
       z.tabIndex = 0;
-      z.addEventListener('click', function (ev) { ev.stopPropagation(); select(li, false); });
+      // OpenSeadragon fängt Klicks im Bild ab; daher eigener MouseTracker je Zone.
+      // "quick" = echter Klick, kein Verschieben des Bildes.
+      new OpenSeadragon.MouseTracker({
+        element: z,
+        clickHandler: function (ev) {
+          if (!ev.quick) return;
+          ev.preventDefaultAction = true;
+          select(li, false);
+        }
+      });
       z.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') select(li, false); });
       overlays[li.id] = z;
       viewer.addOverlay({ element: z, location: rectOf(li) });
@@ -82,11 +91,13 @@
   var search = document.getElementById('labelSearch');
   var linked = document.getElementById('linkedToggle');
   var zones = document.getElementById('zonesToggle');
+  var theme = '';
   function applyFilter() {
     var q = search.value.trim().toLowerCase();
     var onlyLinked = linked.checked;
     items.forEach(function (li) {
-      var show = (!q || li.dataset.text.indexOf(q) !== -1) && (!onlyLinked || li.dataset.linked === '1');
+      var show = (!q || li.dataset.text.indexOf(q) !== -1) && (!onlyLinked || li.dataset.linked === '1') &&
+        (!theme || li.dataset.theme === theme);
       li.hidden = !show;
       if (overlays[li.id]) overlays[li.id].classList.toggle('filtered-out', !show);
     });
@@ -97,6 +108,37 @@
       g.hidden = !g.querySelector('.map-section:not([hidden])');
     });
   }
+  // ---------- Themen (Winde, Ozean, Asien, Europa …) ----------
+  // Ein Thema blendet die übrigen Zonen aus und zeigt den Ausschnitt, in dem seine Zonen liegen.
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.theme-chip'));
+  function fitTheme() {
+    var r = null;
+    items.forEach(function (li) {
+      if (li.hidden) return;
+      var b = rectOf(li);
+      r = r ? r.union(b) : b;
+    });
+    if (theme && r) {
+      var pad = Math.max(r.width, r.height) * 0.08;
+      viewer.viewport.fitBoundsWithConstraints(new OpenSeadragon.Rect(r.x - pad, r.y - pad, r.width + 2 * pad, r.height + 2 * pad));
+    } else {
+      viewer.viewport.goHome();
+    }
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      theme = c.dataset.theme;
+      chips.forEach(function (o) {
+        var on = o === c;
+        o.classList.toggle('active', on);
+        o.setAttribute('aria-pressed', on);
+      });
+      applyFilter();
+      document.getElementById('labelList').scrollTo({ top: 0 });
+      fitTheme();
+    });
+  });
+
   search.addEventListener('input', applyFilter);
   linked.addEventListener('change', applyFilter);
   zones.addEventListener('change', function () { el.classList.toggle('zones-off', !zones.checked); });
