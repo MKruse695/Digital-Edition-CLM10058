@@ -89,3 +89,23 @@
     .map-side { height: auto; min-height: 0; margin-top: 1rem; }
     .label-list { max-height: 60vh; }
 }
+
+/* Themenfilter über der Liste */
+.theme-filter { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .6rem; }
+.theme-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .18rem .6rem;
+    font-size: .8rem;
+    line-height: 1.35;
+    color: var(--ed-ink);
+    background: var(--ed-surface);
+    border: 1px solid var(--ed-rule-strong);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.theme-chip:hover { border-color: var(--ed-navy); }
+.theme-chip.active { background: var(--ed-navy); border-color: var(--ed-navy); color: #fff; }
+.theme-chip:focus-visible { outline: 2px solid var(--ed-link); outline-offset: 2px; }
+.theme-n { font-size: .72rem; opacity: .7; font-variant-numeric: tabular-nums; }

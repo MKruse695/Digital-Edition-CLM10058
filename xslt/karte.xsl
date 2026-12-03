@@ -35,6 +35,22 @@
             <body class="d-flex flex-column h-100">
                 <xsl:call-template name="nav_bar"/>
                 <main id="main" tabindex="-1" class="flex-shrink-0 flex-grow-1">
+                    <div class="reading-bar">
+                        <div class="reading-bar-inner container-fluid px-4">
+                            <h1 class="rb-title" data-i18n="map__title">Kartenedition – Mappa Mundi (fol. 154v)</h1>
+                            <div class="rb-tools">
+                                <a class="rb-btn" href="fol154v.html">
+                                    <i class="bi bi-book" aria-hidden="true"></i> <span>fol. 154v</span>
+                                </a>
+                                <a class="rb-btn" href="#cite">
+                                    <i class="bi bi-quote" aria-hidden="true"></i> <span class="rb-label" data-i18n="rb__cite">Zitieren</span>
+                                </a>
+                                <a class="rb-btn" href="karte.xml" data-i18n="[title]common__download_xml">
+                                    <i class="bi bi-filetype-xml" aria-hidden="true"></i><span class="visually-hidden">TEI/XML</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                     <nav aria-label="breadcrumb" class="container-fluid px-4 page-breadcrumb">
                         <ol class="breadcrumb mb-2">
                             <li class="breadcrumb-item">
@@ -44,15 +60,6 @@
                         </ol>
                     </nav>
                     <div class="container-fluid px-4">
-                        <div class="edition-toolbar d-flex flex-wrap align-items-center gap-2">
-                            <h1 class="mb-0" data-i18n="map__title">Kartenedition – Mappa Mundi (fol. 154v)</h1>
-                            <a class="btn btn-outline-secondary btn-sm ms-auto" href="fol154v.html">
-                                <i class="bi bi-book"></i> <span>fol. 154v</span>
-                            </a>
-                            <a class="btn btn-outline-secondary btn-sm" href="karte.xml" data-i18n="[title]common__download_xml">
-                                <i class="bi bi-filetype-xml"></i><span class="visually-hidden">TEI/XML</span>
-                            </a>
-                        </div>
                         <p class="edition-hint"><i class="bi bi-info-circle"></i> <span data-i18n="map__hint">Klicken Sie auf eine Zone.</span></p>
                         <div class="row map-row">
                             <div class="col-lg-8">
@@ -77,6 +84,16 @@
                                         <label class="form-check-label" for="linkedToggle" data-i18n="map__only_linked">Nur mit Text verknüpfte</label>
                                     </div>
                                 </div>
+                                <div class="theme-filter" role="group" data-i18n="[aria-label]map__themes">
+                                    <button type="button" class="theme-chip active" data-theme="" aria-pressed="true" data-i18n="map__all">Alle</button>
+                                    <xsl:for-each select=".//tei:body/tei:div">
+                                        <button type="button" class="theme-chip" data-theme="{position()}" aria-pressed="false">
+                                            <span class="lang-de"><xsl:value-of select="tei:head[@xml:lang = 'de']"/></span>
+                                            <span class="lang-en"><xsl:value-of select="tei:head[@xml:lang = 'en']"/></span>
+                                            <span class="theme-n"><xsl:value-of select="count(.//tei:p)"/></span>
+                                        </button>
+                                    </xsl:for-each>
+                                </div>
                                 <div id="labelDetail" class="label-detail card card-body mb-2" hidden="hidden" aria-live="polite"></div>
                                </div>
                                 <div id="labelList" class="label-list">
@@ -85,7 +102,7 @@
                               </div>
                             </div>
                         </div>
-                        <div>
+                        <div id="cite">
                             <xsl:call-template name="blockquote">
                                 <xsl:with-param name="pageId" select="'karte.html'"/>
                             </xsl:call-template>
@@ -131,6 +148,7 @@
         <li class="label-item {if (exists($ent/@corresp)) then 'linked' else ''}" id="{@xml:id}"
             data-x="{$c[1]}" data-y="{$c[2]}" data-w="{$c[3]}" data-h="{$c[4]}" data-kind="{$kind}"
             data-linked="{if (exists($ent/@corresp)) then '1' else '0'}"
+            data-theme="{count(ancestor::tei:div[last()]/preceding-sibling::tei:div) + 1}"
             data-text="{lower-case(normalize-space(.))}">
             <button type="button" class="label-btn">
                 <span class="kind-dot {$kind}"></span>

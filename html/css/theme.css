@@ -362,3 +362,34 @@ main > .container { padding-top: .5rem; }
     font-family: var(--ed-sans);
 }
 .ent-card h3 { font-family: var(--ed-serif); font-size: 1.1rem; font-weight: 500; }
+
+/* --- Blattübersicht mit Vorschaubildern --------------------------------- */
+.toc-intro { color: var(--ed-muted); max-width: 44rem; }
+.folio-grid {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 1.5rem 1.25rem;
+}
+.folio-card { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.folio-card > a:not(.folio-map) { text-decoration: none; color: var(--ed-ink); display: flex; flex-direction: column; gap: .5rem; }
+.folio-thumb {
+    display: block;
+    aspect-ratio: 5 / 7;
+    background: var(--ed-paper-deep);
+    border: 1px solid var(--ed-rule-strong);
+    border-radius: .25rem;
+    overflow: hidden;
+    transition: border-color .15s, box-shadow .15s;
+}
+.folio-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.folio-card > a:hover .folio-thumb,
+.folio-card > a:focus-visible .folio-thumb { border-color: var(--ed-navy); box-shadow: 0 6px 16px rgba(30, 47, 77, .16); }
+.folio-title { font-family: var(--ed-serif); font-size: 1.15rem; line-height: 1.2; }
+.folio-card > a:hover .folio-title { color: var(--ed-link); text-decoration: underline; }
+.folio-incipit { font-family: var(--ed-serif); font-style: italic; font-size: .88rem; color: var(--ed-muted); line-height: 1.35; }
+.folio-counts { font-size: .78rem; color: var(--ed-muted); }
+.folio-map { display: inline-flex; align-items: baseline; gap: .35rem; font-size: .82rem; font-weight: 500; text-decoration: none; }
+.folio-map:hover { text-decoration: underline; }

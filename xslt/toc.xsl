@@ -35,37 +35,35 @@
                     </nav>
                     <div class="container">
                         <h1 class="page-title" data-i18n="navbar__toc">Blattübersicht</h1>
-                        <div class="table-wrap"><table class="table table-hover align-middle">
-                            <thead>
-                                <tr>
-                                    <th scope="col" data-i18n="toc__fol">Blatt</th>
-                                    <th scope="col" data-i18n="toc__incipit">Textbeginn</th>
-                                    <th scope="col" class="text-end" data-i18n="toc__persons">Personen</th>
-                                    <th scope="col" class="text-end" data-i18n="toc__places">Orte</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <xsl:for-each select="collection('../data/editions?select=fol*.xml')/tei:TEI">
-                                    <xsl:sort select="@xml:id"/>
-                                    <xsl:variable name="f" select="replace(@xml:id, '\.xml$', '.html')"/>
-                                    <tr>
-                                        <td class="text-nowrap"><a href="{$f}"><i class="bi bi-link-45deg"></i> <xsl:value-of select="tei:teiHeader//tei:title[1]"/></a></td>
-                                        <td class="fst-italic text-muted small" lang="la">
-                                            <xsl:variable name="txt" select="normalize-space(string-join(.//tei:body//tei:p[1]//text(), ''))"/>
-                                            <xsl:value-of select="concat(substring($txt, 1, 90), if (string-length($txt) gt 90) then ' …' else '')"/>
-                                        </td>
-                                        <td class="text-end"><xsl:value-of select="count(.//tei:persName[@ref])"/></td>
-                                        <td class="text-end"><xsl:value-of select="count(.//tei:placeName[@ref])"/></td>
-                                    </tr>
-                                </xsl:for-each>
-                                <tr class="table-light">
-                                    <td class="text-nowrap"><a href="karte.html"><i class="bi bi-globe-europe-africa"></i> <span data-i18n="navbar__map">Karte</span></a></td>
-                                    <td class="text-muted small" data-i18n="toc__map_note">Kartenseite (Mappa Mundi)</td>
-                                    <td class="text-end">–</td>
-                                    <td class="text-end">–</td>
-                                </tr>
-                            </tbody>
-                        </table></div>
+                        <p class="toc-intro" data-i18n="toc__intro">Alle Blätter der Edition mit Vorschaubild. Ein Klick öffnet Transkription und Faksimile.</p>
+                        <ol class="folio-grid">
+                            <xsl:for-each select="collection('../data/editions?select=fol*.xml')/tei:TEI">
+                                <xsl:sort select="@xml:id"/>
+                                <xsl:variable name="f" select="replace(@xml:id, '\.xml$', '.html')"/>
+                                <xsl:variable name="thumb" select="replace(string(.//tei:facsimile//tei:graphic[1]/@url), '/full/full/0/default\.jpg$', '/full/300,/0/default.jpg')"/>
+                                <xsl:variable name="txt" select="normalize-space(string-join(.//tei:body//tei:p[1]//text(), ''))"/>
+                                <xsl:variable name="np" select="count(distinct-values(.//tei:persName[@ref]/@ref))"/>
+                                <xsl:variable name="no" select="count(distinct-values(.//tei:placeName[@ref]/@ref))"/>
+                                <li class="folio-card">
+                                    <a href="{$f}">
+                                        <span class="folio-thumb">
+                                            <img src="{$thumb}" alt="" loading="lazy" width="300" height="420"/>
+                                        </span>
+                                        <span class="folio-title"><xsl:value-of select="tei:teiHeader//tei:title[1]"/></span>
+                                    </a>
+                                    <span class="folio-incipit" lang="la">
+                                        <xsl:value-of select="concat(substring($txt, 1, 60), if (string-length($txt) gt 60) then ' …' else '')"/>
+                                    </span>
+                                    <span class="folio-counts">
+                                        <span class="lang-de"><xsl:value-of select="$np"/> Personen, <xsl:value-of select="$no"/> Orte</span>
+                                        <span class="lang-en"><xsl:value-of select="$np"/> persons, <xsl:value-of select="$no"/> places</span>
+                                    </span>
+                                    <xsl:if test="$f = 'fol154v.html'">
+                                        <a class="folio-map" href="karte.html"><i class="bi bi-globe-europe-africa" aria-hidden="true"></i> <span data-i18n="toc__map_note">Kartenseite (Mappa Mundi)</span></a>
+                                    </xsl:if>
+                                </li>
+                            </xsl:for-each>
+                        </ol>
                         <div>
                             <xsl:call-template name="blockquote"><xsl:with-param name="pageId" select="'toc.html'"/></xsl:call-template>
                         </div>

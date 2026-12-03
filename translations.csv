@@ -106,3 +106,14 @@ facts__persons,Personen im Register,Persons in the index
 footer__links,Edition,Edition
 common__on_this_page,Auf dieser Seite,On this page
 navbar__privacy,Datenschutz,Privacy
+rb__cite,Zitieren,Cite
+rb__side,Personen und Orte,Persons and places
+panel__text,Transkription,Transcription
+side__title,Auf diesem Blatt,On this folio
+side__none,Auf diesem Blatt sind keine Personen oder Orte ausgezeichnet.,No persons or places are marked up on this folio.
+side__register,Register,Index
+side__map,Karte,Map
+side__show,Alle Stellen im Text markieren,Highlight all occurrences in the text
+map__themes,Themen,Themes
+map__all,Alle,All
+toc__intro,Alle Blätter der Edition mit Vorschaubild. Ein Klick öffnet Transkription und Faksimile.,All folios of the edition with a preview. Click one to open the transcription and facsimile.

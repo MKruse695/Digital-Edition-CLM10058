@@ -105,5 +105,16 @@
     "facts__persons": "Persons in the index",
     "footer__links": "Edition",
     "common__on_this_page": "On this page",
-    "navbar__privacy": "Privacy"
+    "navbar__privacy": "Privacy",
+    "rb__cite": "Cite",
+    "rb__side": "Persons and places",
+    "panel__text": "Transcription",
+    "side__title": "On this folio",
+    "side__none": "No persons or places are marked up on this folio.",
+    "side__register": "Index",
+    "side__map": "Map",
+    "side__show": "Highlight all occurrences in the text",
+    "map__themes": "Themes",
+    "map__all": "All",
+    "toc__intro": "All folios of the edition with a preview. Click one to open the transcription and facsimile."
 }
